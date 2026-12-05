@@ -45,3 +45,19 @@ The build produces `dist/`; `deploy.json` serves it through the tiny
 - `src/data.js` — categories, survey budgets, storage and month aggregation.
 - `src/charts.js` — hand-rolled SVG donut, bar and line charts.
 - `src/style.css` — design tokens, layout and responsive rules.
+
+## Fonts
+
+Manrope is self-hosted from `src/fonts/` so the app never reaches the network.
+The two `.woff2` files are not committed here (GitHub's API can't take binary
+files from this session). Drop them in and the UI renders in Manrope; without
+them the CSS falls back to the system sans-serif and everything still works:
+
+```sh
+git add src/fonts && git commit -m "Add self-hosted Manrope font files" && git push
+```
+
+## Offline
+
+No external requests at runtime: no CDN, no analytics, no font servers. After
+`bun run build`, `dist/` is fully self-contained.
